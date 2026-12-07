@@ -1002,7 +1002,7 @@
 
   // ---- Start ----
   setVolume(S.volume);
-  applyLang(S.lang || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en'));
+  applyLang(S.lang || 'en'); // English for everyone; German only if chosen in the footer
   checkFullscreen();
 
   // Small hook for tinkering in the browser console.
