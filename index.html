@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Screen Rain – Rain &amp; Thunderstorm Sounds for Sleep</title>
+<meta name="description" content="Free rain sounds for sleeping, with occasional distant thunder and soft lightning flashes. Press F11 – the screen turns black and the rain starts. No ads, no tracking, works offline.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://enucar.github.io/black-screen-rain/">
+<meta property="og:url" content="https://enucar.github.io/black-screen-rain/">
+<meta property="og:title" content="Black Screen Rain – Rain sounds for sleep">
+<meta property="og:description" content="A pitch-black screen, gentle rain and now and then a distant thunderstorm. Free and open source.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e14'/%3E%3Cpath d='M16 5.5C16 5.5 8.5 14.2 8.5 19a7.5 7.5 0 0 0 15 0C23.5 14.2 16 5.5 16 5.5z' fill='%239db7ff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Black Screen Rain",
+  "url": "https://enucar.github.io/black-screen-rain/",
+  "description": "Rain sounds for sleep with a black screen, occasional thunder and soft lightning flashes. All sounds are generated live in the browser.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "de"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<style>
+  :root {
+    --bg: #07080b;
+    --panel: #0c0f15;
+    --line: rgba(255, 255, 255, .07);
+    --text: #cfd6e4;
+    --muted: #7c8597;
+    --dim: #4f5666;
+    --accent: #9db7ff;
+    --accent-ink: #0a0f1c;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1100px 560px at 50% -220px, #121a2b 0%, var(--bg) 65%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 600px; margin: 0 auto; padding: 64px 22px 48px; transition: opacity .5s ease; }
+
+  .head { text-align: center; margin-bottom: 18px; }
+  .logo { width: 34px; height: 34px; fill: var(--accent); }
+  h1 { font-size: 2rem; font-weight: 650; letter-spacing: -.01em; margin: .25em 0 .2em; }
+  .tagline { color: var(--muted); margin: 0 auto; max-width: 32em; }
+  .hint { text-align: center; color: var(--muted); font-size: .92rem; margin: 0 0 22px; }
+  kbd {
+    font: inherit; font-size: .82em; padding: .05em .45em; border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 5px; background: #11151d; color: var(--text); white-space: nowrap;
+  }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .actions { display: flex; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    font: inherit; font-weight: 550; color: var(--text); background: #141924;
+    border: 1px solid var(--line); border-radius: 11px; padding: .7em 1.1em; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #1a2030; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn.primary { flex: 1; background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { background: #b6c8ff; }
+  .btn.small { padding: .42em .8em; font-size: .85rem; font-weight: 500; }
+  .i { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+  .i-pause { display: none; }
+  body.playing .i-play { display: none; }
+  body.playing .i-pause { display: block; }
+
+  .status { min-height: 1.6em; margin: 12px 0 8px; color: var(--muted); font-size: .9rem; text-align: center; }
+  .dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    margin-right: .55em; vertical-align: .08em; animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .2; } }
+
+  .row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .lbl { color: var(--muted); font-size: .92rem; }
+  .ctl { display: flex; gap: 8px; align-items: center; min-width: 0; }
+  .seg { display: flex; flex: 1; min-width: 0; background: #090b10; border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg label { flex: 1; position: relative; min-width: 0; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .seg span {
+    display: block; text-align: center; padding: 6px 4px; border-radius: 7px; color: var(--muted);
+    font-size: .88rem; cursor: pointer; user-select: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: background .15s, color .15s;
+  }
+  .seg label:hover span { color: var(--text); }
+  .seg input:checked + span { background: #1c2436; color: #eef2fa; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .vol { display: flex; align-items: center; gap: 12px; }
+  .vol input { flex: 1; accent-color: var(--accent); margin: 0; }
+  output { min-width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .note, .keys { color: var(--dim); font-size: .8rem; margin: 12px 0 0; }
+  .keys { margin-top: 6px; }
+  .keys kbd { color: var(--muted); }
+
+  .about { margin-top: 44px; color: var(--muted); }
+  .about h2 { color: var(--text); font-size: 1.05rem; font-weight: 600; margin: 28px 0 8px; }
+  .about ol, .about ul { padding-left: 1.25em; margin: 0; }
+  .about li { margin: 5px 0; }
+  .about strong, .about dt { color: var(--text); font-weight: 550; }
+  .about dl { margin: 0; }
+  .about dd { margin: 2px 0 12px; }
+  code { font-size: .9em; color: var(--text); }
+  footer {
+    margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim);
+    font-size: .82rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  footer a { color: var(--muted); }
+  .lang button { background: none; border: 0; color: var(--dim); font: inherit; cursor: pointer; padding: 0 .25em; }
+  .lang button[aria-pressed="true"] { color: var(--text); }
+
+  /* Lightning overlay and "click to start" hint */
+  #flash { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: 50; will-change: opacity; }
+  #tap {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40;
+    color: #2f3540; font-size: .95rem; cursor: pointer; user-select: none; text-align: center;
+  }
+
+  /* Fullscreen: everything black, controls only when the mouse moves */
+  body.immersive { background: #000; overflow: hidden; cursor: none; }
+  body.immersive.peek { cursor: default; }
+  body.immersive main {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    max-width: none; padding: 20px; opacity: 0; pointer-events: none;
+  }
+  body.immersive main > :not(.panel) { display: none; }
+  body.immersive .panel { width: 100%; max-width: 560px; background: #05060a; }
+  body.immersive .btn.primary { background: #161c2a; color: var(--text); } /* no bright button at night */
+  body.immersive.peek main { opacity: .92; pointer-events: auto; }
+  body.immersive #fs { display: none; }
+
+  @media (max-width: 520px) {
+    main { padding-top: 40px; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+    main { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="flash" aria-hidden="true"></div>
+<div id="tap" hidden data-i18n="tapToStart">Click once to start the rain</div>
+
+<main id="ui">
+  <header class="head">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.6 5 15a7 7 0 0 0 14 0c0-4.4-7-12.5-7-12.5z"/></svg>
+    <h1>Black Screen Rain</h1>
+    <p class="tagline" data-i18n="tagline">Rain sounds for sleep. A pitch-black screen. And now and then, a distant thunderstorm.</p>
+  </header>
+
+  <p class="hint" data-i18n-html="hint">Just press <kbd>F11</kbd> – the rain starts and the screen turns black.</p>
+
+  <section class="panel" aria-label="Controls">
+    <div class="actions">
+      <button id="play" class="btn primary" type="button" aria-pressed="false">
+        <svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4.5 19.5,12 7,19.5"/></svg>
+        <svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>
+        <span id="play-label" data-i18n="start">Start rain</span>
+      </button>
+      <button id="fs" class="btn" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span data-i18n="fullscreen">Fullscreen</span>
+      </button>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="row">
+      <label class="lbl" for="volume" data-i18n="volume">Volume</label>
+      <div class="vol"><input id="volume" type="range" min="0" max="100" step="1"><output id="vol-out" for="volume"></output></div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="l-rain" data-i18n="rain">Rain</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-rain">
+        <label><input type="radio" name="rain" value="light"><span data-i18n="light">Light</span></label>
+        <label><input type="radio" name="rain" value="medium"><span data-i18n="medium">Medium</span></label>
+        <label><input type="radio" name="rain" value="heavy"><span data-i18n="heavy">Heavy</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="l-tone" data-i18n="tone">Sound</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-tone">
+        <label><input type="radio" name="tone" value="outside"><span data-i18n="outside">Outside</span></label>
+        <label><input type="radio" name="tone" value="window"><span data-i18n="window">By the window</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="l-storm" data-i18n="storm">Thunder</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-storm">
+        <label><input type="radio" name="storm" value="off"><span data-i18n="off">Off</span></label>
+        <label><input type="radio" name="storm" value="distant"><span data-i18n="distant">Distant</span></label>
+        <label><input type="radio" name="storm" value="storm"><span data-i18n="stormy">Storm</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="l-flash" data-i18n="flash">Lightning</span>
+      <div class="ctl">
+        <div class="seg" role="radiogroup" aria-labelledby="l-flash">
+          <label><input type="radio" name="flash" value="off"><span data-i18n="off">Off</span></label>
+          <label><input type="radio" name="flash" value="soft"><span data-i18n="soft">Soft</span></label>
+          <label><input type="radio" name="flash" value="bright"><span data-i18n="bright">Bright</span></label>
+        </div>
+        <button id="test" class="btn small" type="button" data-i18n="test">Test</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl" id="l-timer" data-i18n="timer">Sleep timer</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-timer">
+        <label><input type="radio" name="timer" value="0"><span data-i18n="off">Off</span></label>
+        <label><input type="radio" name="timer" value="30"><span>30 min</span></label>
+        <label><input type="radio" name="timer" value="60"><span>60 min</span></label>
+        <label><input type="radio" name="timer" value="90"><span>90 min</span></label>
+        <label><input type="radio" name="timer" value="120"><span>2 h</span></label>
+      </div>
+    </div>
+    <p class="note" data-i18n="flashNote">Contains flashes of light. If you are sensitive to flashing light, choose “Off”.</p>
+    <p class="keys" data-i18n-html="keys"><kbd>Space</kbd> play/pause · <kbd>↑</kbd> <kbd>↓</kbd> volume · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> / <kbd>F11</kbd> exit</p>
+  </section>
+
+  <section class="about">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <ol>
+      <li data-i18n-html="how1">Press <kbd>F11</kbd> – or click <em>Start rain</em> and then <em>Fullscreen</em>.</li>
+      <li data-i18n-html="how2">The screen turns completely black and the rain starts softly.</li>
+      <li data-i18n-html="how3">Move the mouse to show the controls again. <kbd>Esc</kbd> or <kbd>F11</kbd> leaves fullscreen.</li>
+    </ol>
+
+    <h2 data-i18n="featTitle">Features</h2>
+    <ul>
+      <li data-i18n-html="feat1"><strong>Realistic rain, generated live</strong> in your browser – no audio files, no recordings.</li>
+      <li data-i18n-html="feat2"><strong>Occasional thunder</strong> with soft lightning flashes – optional and adjustable.</li>
+      <li data-i18n-html="feat3"><strong>Pitch-black screen</strong>, so no light disturbs your sleep.</li>
+      <li data-i18n-html="feat4"><strong>Sleep timer</strong> with a gentle one-minute fade-out.</li>
+      <li data-i18n-html="feat5"><strong>Free and open source.</strong> No ads, no tracking, no cookies, no sign-up. Works offline.</li>
+    </ul>
+
+    <h2 data-i18n="faqTitle">Questions</h2>
+    <dl>
+      <dt data-i18n="faq1q">My monitor switches off after a while – is that a problem?</dt>
+      <dd data-i18n="faq1a">No, that is even better. The rain keeps playing as long as your computer does not go to sleep.</dd>
+      <dt data-i18n="faq2q">Does it work offline?</dt>
+      <dd data-i18n-html="faq2a">Yes. Save this page (or download <code>index.html</code>) and open it in any modern browser.</dd>
+      <dt data-i18n="faq3q">It is black, but I hear nothing?</dt>
+      <dd data-i18n="faq3a">Browsers only play sound after you have interacted with a page. Click once anywhere and the rain starts.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <span><span data-i18n="footer">Black Screen Rain · free and open source (MIT) · made to help people sleep</span> · <a href="https://github.com/enucar/black-screen-rain">GitHub</a></span>
+    <span class="lang"><button type="button" data-lang="en" aria-pressed="false">English</button> · <button type="button" data-lang="de" aria-pressed="false">Deutsch</button></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================================================================
+     Texts (English is the default in the HTML for search engines)
+     ================================================================ */
+  const I18N = {
+    en: {
+      title: 'Black Screen Rain – Rain & Thunderstorm Sounds for Sleep',
+      tagline: 'Rain sounds for sleep. A pitch-black screen. And now and then, a distant thunderstorm.',
+      hint: 'Just press <kbd>F11</kbd> – the rain starts and the screen turns black.',
+      start: 'Start rain', pause: 'Pause', fullscreen: 'Fullscreen',
+      volume: 'Volume', rain: 'Rain', light: 'Light', medium: 'Medium', heavy: 'Heavy',
+      tone: 'Sound', outside: 'Outside', window: 'By the window',
+      storm: 'Thunder', off: 'Off', distant: 'Distant', stormy: 'Storm',
+      flash: 'Lightning', soft: 'Soft', bright: 'Bright', test: 'Test',
+      timer: 'Sleep timer',
+      flashNote: 'Contains flashes of light. If you are sensitive to flashing light, choose “Off”.',
+      keys: '<kbd>Space</kbd> play/pause · <kbd>↑</kbd> <kbd>↓</kbd> volume · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> / <kbd>F11</kbd> exit',
+      playing: 'Raining', paused: 'Paused', fading: 'Fading out…', offIn: 'off in {n} min',
+      tapToStart: 'Click once to start the rain',
+      noAudio: 'Sorry, your browser does not support Web Audio.',
+      howTitle: 'How it works',
+      how1: 'Press <kbd>F11</kbd> – or click <em>Start rain</em> and then <em>Fullscreen</em>.',
+      how2: 'The screen turns completely black and the rain starts softly.',
+      how3: 'Move the mouse to show the controls again. <kbd>Esc</kbd> or <kbd>F11</kbd> leaves fullscreen.',
+      featTitle: 'Features',
+      feat1: '<strong>Realistic rain, generated live</strong> in your browser – no audio files, no recordings.',
+      feat2: '<strong>Occasional thunder</strong> with soft lightning flashes – optional and adjustable.',
+      feat3: '<strong>Pitch-black screen</strong>, so no light disturbs your sleep.',
+      feat4: '<strong>Sleep timer</strong> with a gentle one-minute fade-out.',
+      feat5: '<strong>Free and open source.</strong> No ads, no tracking, no cookies, no sign-up. Works offline.',
+      faqTitle: 'Questions',
+      faq1q: 'My monitor switches off after a while – is that a problem?',
+      faq1a: 'No, that is even better. The rain keeps playing as long as your computer does not go to sleep.',
+      faq2q: 'Does it work offline?',
+      faq2a: 'Yes. Save this page (or download <code>index.html</code>) and open it in any modern browser.',
+      faq3q: 'It is black, but I hear nothing?',
+      faq3a: 'Browsers only play sound after you have interacted with a page. Click once anywhere and the rain starts.',
+      footer: 'Black Screen Rain · free and open source (MIT) · made to help people sleep',
+    },
+    de: {
+      title: 'Black Screen Rain – Regengeräusche & Gewitter zum Einschlafen, schwarzer Bildschirm',
+      tagline: 'Regengeräusche zum Einschlafen. Ein pechschwarzer Bildschirm. Und ab und zu ein Gewitter in der Ferne.',
+      hint: 'Einfach <kbd>F11</kbd> drücken – der Regen startet und der Bildschirm wird schwarz.',
+      start: 'Regen starten', pause: 'Pause', fullscreen: 'Vollbild',
+      volume: 'Lautstärke', rain: 'Regen', light: 'Leicht', medium: 'Mittel', heavy: 'Stark',
+      tone: 'Klang', outside: 'Draußen', window: 'Am Fenster',
+      storm: 'Donner', off: 'Aus', distant: 'Fern', stormy: 'Gewitter',
+      flash: 'Blitze', soft: 'Sanft', bright: 'Hell', test: 'Testen',
+      timer: 'Schlaf-Timer',
+      flashNote: 'Enthält Lichtblitze. Wenn du empfindlich auf flackerndes Licht reagierst, wähle „Aus“.',
+      keys: '<kbd>Leertaste</kbd> Start/Pause · <kbd>↑</kbd> <kbd>↓</kbd> Lautstärke · <kbd>F</kbd> Vollbild · <kbd>Esc</kbd> / <kbd>F11</kbd> beenden',
+      playing: 'Es regnet', paused: 'Pausiert', fading: 'Wird leiser…', offIn: 'aus in {n} min',
+      tapToStart: 'Einmal klicken, um den Regen zu starten',
+      noAudio: 'Dein Browser unterstützt leider kein Web Audio.',
+      howTitle: 'So funktioniert’s',
+      how1: '<kbd>F11</kbd> drücken – oder auf <em>Regen starten</em> und dann <em>Vollbild</em> klicken.',
+      how2: 'Der Bildschirm wird komplett schwarz und der Regen setzt sanft ein.',
+      how3: 'Maus bewegen zeigt die Steuerung wieder an. <kbd>Esc</kbd> oder <kbd>F11</kbd> beendet das Vollbild.',
+      featTitle: 'Was es kann',
+      feat1: '<strong>Realistischer Regen, live erzeugt</strong> in deinem Browser – keine Audiodateien, keine Aufnahmen.',
+      feat2: '<strong>Gelegentlicher Donner</strong> mit sanften Blitzen – optional und einstellbar.',
+      feat3: '<strong>Pechschwarzer Bildschirm</strong> – kein Licht stört deinen Schlaf.',
+      feat4: '<strong>Schlaf-Timer</strong> mit sanftem Ausblenden über eine Minute.',
+      feat5: '<strong>Kostenlos und Open Source.</strong> Keine Werbung, kein Tracking, keine Cookies, keine Anmeldung. Funktioniert offline.',
+      faqTitle: 'Fragen',
+      faq1q: 'Mein Monitor geht nach einer Weile aus – ist das schlimm?',
+      faq1a: 'Nein, im Gegenteil. Der Regen läuft weiter, solange der Computer nicht in den Ruhezustand geht.',
+      faq2q: 'Funktioniert das offline?',
+      faq2a: 'Ja. Speichere diese Seite (oder lade die <code>index.html</code> herunter) und öffne sie in einem modernen Browser.',
+      faq3q: 'Der Bildschirm ist schwarz, aber ich höre nichts?',
+      faq3a: 'Browser spielen erst Ton ab, nachdem man mit der Seite interagiert hat. Einmal irgendwo klicken – dann startet der Regen.',
+      footer: 'Black Screen Rain · kostenlos & Open Source (MIT) · gemacht, damit Menschen gut schlafen',
+    },
+  };
+
+  /* ================================================================
+     Settings (kept only in this browser's localStorage)
+     ================================================================ */
+  const STORE_KEY = 'black-screen-rain:v1';
+  const DEFAULTS = { volume: 70, rain: 'medium', tone: 'window', storm: 'distant', flash: 'soft', timer: 0, lang: '' };
+  const S = Object.assign({}, DEFAULTS, readStore());
+  function readStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* private mode etc. */ }
+  }
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const expRand = (a, b) => a * Math.pow(b / a, Math.random());
+
+  /* ================================================================
+     Sound synthesis – everything is generated here, no audio files.
+     ================================================================ */
+
+  // Mix levels per rain intensity (all layers are normalised to the same RMS first).
+  const RAIN = {
+    light:  { wash: .30, washCut: 3800, rumble: .10, sizzle: .04, dense: .22, mid: .30, near: .55, nearRate: 2.5 },
+    medium: { wash: .55, washCut: 5200, rumble: .20, sizzle: .06, dense: .50, mid: .36, near: .50, nearRate: 4 },
+    heavy:  { wash: .85, washCut: 7000, rumble: .38, sizzle: .09, dense: .85, mid: .42, near: .45, nearRate: 6 },
+  };
+  // Drop "recipes": centre frequency, resonance, decay time and how often a small bubble tone appears.
+  const DROP_DENSE = { fMin: 2500, fMax: 9000, qMin: .8, qMax: 2, tMin: .0006, tMax: .0025, bubble: 0, width: .9 };
+  const DROP_MID = { fMin: 1200, fMax: 6000, qMin: 1, qMax: 4, tMin: .0015, tMax: .006, bubble: .08, bMin: 1400, bMax: 3400, width: 1 };
+  const DROP_NEAR = { fMin: 700, fMax: 2600, qMin: 1.2, qMax: 3.5, tMin: .003, tMax: .010, bubble: .15, bMin: 700, bMax: 1700 };
+
+  function normalize(buffer, targetRms) {
+    let sum = 0, count = 0;
+    for (let c = 0; c < buffer.numberOfChannels; c++) {
+      const d = buffer.getChannelData(c);
+      for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+      count += d.length;
+    }
+    const g = targetRms / Math.sqrt(sum / count || 1e-12);
+    for (let c = 0; c < buffer.numberOfChannels; c++) {
+      const d = buffer.getChannelData(c);
+      for (let i = 0; i < d.length; i++) d[i] *= g;
+    }
+    return buffer;
+  }
+
+  // Stereo noise that loops without a click (the end is cross-faded into the start).
+  function noiseBuffer(ctx, seconds, color) {
+    const sr = ctx.sampleRate, len = Math.floor(seconds * sr), fade = Math.floor(0.25 * sr);
+    const buffer = ctx.createBuffer(2, len, sr);
+    const raw = new Float32Array(len + fade);
+    for (let c = 0; c < 2; c++) {
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const w = Math.random() * 2 - 1;
+        if (color === 'pink') {
+          b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852;
+          b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898;
+          raw[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362;
+          b6 = w * .115926;
+        } else if (color === 'brown') {
+          br = (br + .02 * w) / 1.02;
+          raw[i] = br;
+        } else {
+          raw[i] = w;
+        }
+      }
+      const d = buffer.getChannelData(c);
+      d.set(raw.subarray(0, len));
+      for (let i = 0; i < fade; i++) {
+        const p = (i / fade) * Math.PI / 2;
+        d[i] = raw[i] * Math.sin(p) + raw[len + i] * Math.cos(p);
+      }
+    }
+    return normalize(buffer, 0.2);
+  }
+
+  // One raindrop impact: a short noise burst through a resonant band-pass filter,
+  // sometimes followed by a tiny rising "bubble" tone. Writes into `out`, returns the length.
+  function synthDrop(out, sr, p) {
+    const f = Math.min(expRand(p.fMin, p.fMax), sr * 0.45), q = rand(p.qMin, p.qMax), tau = rand(p.tMin, p.tMax);
+    const w0 = 2 * Math.PI * f / sr, al = Math.sin(w0) / (2 * q), a0 = 1 + al;
+    const b0 = al / a0, b2 = -al / a0, a1 = -2 * Math.cos(w0) / a0, a2 = (1 - al) / a0;
+    const att = Math.max(1, 0.0004 * sr), decay = Math.exp(-1 / (tau * sr));
+    let n = Math.min(out.length, Math.ceil(tau * 7 * sr));
+    let env = 1, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let k = 0; k < n; k++) {
+      const x = (Math.random() * 2 - 1) * env * (k < att ? k / att : 1);
+      const y = b0 * x + b2 * x2 - a1 * y1 - a2 * y2;
+      x2 = x1; x1 = x; y2 = y1; y1 = y;
+      out[k] = y;
+      env *= decay;
+    }
+    if (p.bubble && Math.random() < p.bubble) {
+      const tb = rand(.004, .012), nb = Math.min(out.length, Math.ceil(tb * 6 * sr));
+      const f0 = rand(p.bMin, p.bMax), rise = rand(.4, 1.2), bd = Math.exp(-1 / (tb * sr));
+      let e = rand(.06, .16), ph = 0;
+      for (let k = 0; k < nb; k++) {
+        if (k >= n) out[k] = 0;
+        ph += 2 * Math.PI * f0 * (1 + rise * k / nb) / sr;
+        out[k] += Math.sin(ph) * e * (k < att ? k / att : 1);
+        e *= bd;
+      }
+      n = Math.max(n, nb);
+    }
+    return n;
+  }
+
+  // Thousands of drops scattered over a seamless stereo loop.
+  function renderDrops(ctx, seconds, perSecond, p) {
+    const sr = ctx.sampleRate, len = Math.floor(seconds * sr);
+    const buffer = ctx.createBuffer(2, len, sr);
+    const L = buffer.getChannelData(0), R = buffer.getChannelData(1);
+    const tmp = new Float32Array(Math.ceil(0.1 * sr));
+    const count = Math.round(seconds * perSecond);
+    for (let d = 0; d < count; d++) {
+      const n = synthDrop(tmp, sr, p);
+      const amp = 0.12 + 0.88 * Math.pow(Math.random(), 2.2);
+      const a = ((Math.random() * 2 - 1) * p.width + 1) * Math.PI / 4;
+      const gl = Math.cos(a) * amp, gr = Math.sin(a) * amp;
+      let i = (Math.random() * len) | 0;
+      for (let k = 0; k < n; k++, i++) {
+        if (i >= len) i = 0;
+        L[i] += tmp[k] * gl;
+        R[i] += tmp[k] * gr;
+      }
+    }
+    // Gently round off the rare very loud overlaps so they cannot clip later.
+    normalize(buffer, 0.2);
+    for (const d of [L, R]) for (let i = 0; i < len; i++) d[i] = 0.8 * Math.tanh(d[i] / 0.8);
+    return normalize(buffer, 0.2);
+  }
+
+  // Transparent below ~-3 dBFS, then rounds off smoothly instead of hard clipping.
+  function safetyCurve() {
+    const n = 2049, curve = new Float32Array(n), knee = 0.7;
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * 2 - 1, a = Math.abs(x);
+      curve[i] = a < knee ? x : Math.sign(x) * (knee + (1 - knee) * Math.tanh((a - knee) / (1 - knee)));
+    }
+    return curve;
+  }
+
+  // Rolling thunder envelope: a few overlapping swells plus slow flutter, fading out at the end.
+  function thunderEnvelope(dur, dist) {
+    const rate = 100, n = Math.max(2, Math.ceil(dur * rate));
+    const env = new Float32Array(n);
+    const bumps = [];
+    const count = 3 + ((Math.random() * 5) | 0);
+    for (let k = 0; k < count; k++) {
+      bumps.push({
+        at: k ? rand(0.08, 0.6) * dur : 0,
+        amp: k ? rand(0.35, 0.95) : 1,
+        att: k ? rand(0.08, 0.5) : lerp(0.02, 0.45, dist),
+        dec: rand(0.7, 2.2) * lerp(0.8, 1.5, dist),
+      });
+    }
+    const step = 0.12, flutter = [];
+    for (let i = 0; i < dur / step + 3; i++) flutter.push(Math.random());
+    let max = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate;
+      let v = 0;
+      for (const b of bumps) {
+        const x = t - b.at;
+        if (x > 0) v += b.amp * (1 - Math.exp(-x / b.att)) * Math.exp(-x / b.dec);
+      }
+      const fi = t / step, i0 = fi | 0, fr = fi - i0;
+      v *= 0.7 + 0.3 * (flutter[i0] * (1 - fr) + flutter[i0 + 1] * fr);
+      env[i] = v;
+      if (v > max) max = v;
+    }
+    for (let i = 0; i < n; i++) {
+      env[i] /= max || 1;
+      const tail = (n - 1 - i) / (n * 0.2);
+      if (tail < 1) env[i] *= Math.max(0, tail);
+    }
+    env[0] = 0;
+    return env;
+  }
+
+  function createEngine(ctx) {
+    const sr = ctx.sampleRate;
+    const buf = {
+      pink: noiseBuffer(ctx, 12, 'pink'),
+      brown: noiseBuffer(ctx, 13, 'brown'),
+      white: noiseBuffer(ctx, 7, 'white'),
+      dense: renderDrops(ctx, 11, 700, DROP_DENSE),
+      mid: renderDrops(ctx, 17, 90, DROP_MID),
+    };
+    const nearPool = [];
+    const tmp = new Float32Array(Math.ceil(0.1 * sr));
+    for (let i = 0; i < 40; i++) {
+      const n = synthDrop(tmp, sr, DROP_NEAR);
+      const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+      let peak = 0;
+      for (let k = 0; k < n; k++) { d[k] = tmp[k]; peak = Math.max(peak, Math.abs(tmp[k])); }
+      for (let k = 0; k < n; k++) d[k] /= peak || 1;
+      nearPool.push(b);
+    }
+
+    const gain = (v) => { const g = ctx.createGain(); g.gain.value = v; return g; };
+    const biquad = (type, freq, q) => {
+      const f = ctx.createBiquadFilter();
+      f.type = type; f.frequency.value = freq; f.Q.value = q;
+      return f;
+    };
+    const loop = (b) => {
+      const s = ctx.createBufferSource();
+      s.buffer = b; s.loop = true;
+      s.start(0, Math.random() * b.duration);
+      return s;
+    };
+    const oneShot = (b, t0, dur) => {
+      const s = ctx.createBufferSource();
+      s.buffer = b; s.loop = true;
+      s.start(t0, Math.random() * b.duration);
+      s.stop(t0 + dur + 0.1);
+      return s;
+    };
+    const panner = (v) => {
+      if (!ctx.createStereoPanner) return gain(1);
+      const p = ctx.createStereoPanner(); p.pan.value = v; return p;
+    };
+
+    // Signal chain: layers -> rainBus -> gust -> tone (window filter) -> volume -> fade -> limiter -> safety -> speakers.
+    // Near drops hit the glass itself, so they bypass the window filter.
+    const fade = gain(0.0001), vol = gain(1), tone = biquad('lowpass', 18000, 0.6);
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -6; limiter.knee.value = 4; limiter.ratio.value = 12;
+    limiter.attack.value = 0.003; limiter.release.value = 0.25;
+    const safety = ctx.createWaveShaper();
+    safety.curve = safetyCurve();
+    safety.oversample = '2x';
+    const rainBus = gain(1), gust = gain(1), thunderBus = gain(1);
+    rainBus.connect(gust).connect(tone);
+    thunderBus.connect(tone);
+    tone.connect(vol).connect(fade).connect(limiter).connect(safety).connect(ctx.destination);
+
+    const washLP = biquad('lowpass', 5000, 0.5);
+    const layer = { wash: gain(0), rumble: gain(0), sizzle: gain(0), dense: gain(0), mid: gain(0), near: gain(0) };
+    loop(buf.pink).connect(biquad('highpass', 220, 0.6)).connect(washLP).connect(layer.wash);
+    loop(buf.brown).connect(biquad('lowpass', 380, 0.6)).connect(layer.rumble);
+    loop(buf.white).connect(biquad('highpass', 6500, 0.6)).connect(layer.sizzle);
+    loop(buf.dense).connect(biquad('highpass', 900, 0.6)).connect(layer.dense);
+    loop(buf.mid).connect(layer.mid);
+    for (const k of ['wash', 'rumble', 'sizzle', 'dense', 'mid']) layer[k].connect(rainBus);
+    layer.near.connect(vol); // drops on the glass: never muffled by the window filter
+
+    let cur = RAIN.medium, nearNext = 0;
+    const now = () => ctx.currentTime;
+
+    function setRain(level, instant) {
+      cur = RAIN[level] || RAIN.medium;
+      const t = now(), tc = instant ? 0.02 : 1.2;
+      for (const k in layer) layer[k].gain.setTargetAtTime(cur[k], t, tc);
+      washLP.frequency.setTargetAtTime(cur.washCut, t, tc);
+    }
+
+    // "By the window": rain outside is muffled by the glass.
+    function setTone(kind, instant) {
+      tone.frequency.setTargetAtTime(kind === 'window' ? 2800 : 18000, now(), instant ? 0.02 : 0.4);
+    }
+
+    function setVolume(v, instant) {
+      vol.gain.setTargetAtTime(1.1 * Math.pow(v / 100, 2), now(), instant ? 0.01 : 0.06);
+    }
+
+    function fadeTo(target, seconds) {
+      const p = fade.gain, t = now();
+      p.cancelScheduledValues(t);
+      p.setValueAtTime(Math.max(p.value, 0.0001), t);
+      p.exponentialRampToValueAtTime(Math.max(target, 0.0001), t + Math.max(seconds, 0.01));
+    }
+
+    // Slow, natural swells in loudness and brightness. Returns seconds until the next change.
+    function gustStep() {
+      const t = now(), g = rand(0.8, 1.12);
+      gust.gain.setTargetAtTime(g, t, rand(1.5, 4));
+      washLP.frequency.setTargetAtTime(cur.washCut * (0.8 + (g - 0.8) * 0.9), t, 2.5);
+      return rand(4, 10);
+    }
+
+    // Individual close drops, scheduled ahead of time at random (Poisson) intervals.
+    function fillNear(until) {
+      const t = now();
+      if (nearNext < t) nearNext = t + 0.02;
+      while (nearNext < until) {
+        const s = ctx.createBufferSource();
+        s.buffer = nearPool[(Math.random() * nearPool.length) | 0];
+        s.playbackRate.value = rand(0.8, 1.25);
+        s.connect(gain(0.15 + 0.85 * Math.pow(Math.random(), 2))).connect(panner(rand(-0.9, 0.9))).connect(layer.near);
+        s.start(nearNext);
+        nearNext += -Math.log(1 - Math.random()) / cur.nearRate;
+      }
+    }
+
+    // Thunder: filtered noise with a rolling envelope; close strikes start with a sharp crack.
+    // dist: 0 = very close, 1 = far away.
+    function thunder(dist, when) {
+      const t0 = Math.max(when, now() + 0.05);
+      const dur = lerp(6, 13, dist) * rand(0.85, 1.2);
+      const level = 1.0 * lerp(1, 0.5, dist) * rand(0.8, 1.05);
+      const env = thunderEnvelope(dur, dist);
+      for (let i = 0; i < env.length; i++) env[i] *= level;
+      const g = gain(0);
+      g.gain.setValueCurveAtTime(env, t0, dur);
+      const pan = panner(rand(-0.5, 0.5));
+      g.connect(pan).connect(thunderBus);
+
+      const lp = biquad('lowpass', lerp(1800, 420, dist), 0.5);
+      lp.frequency.setValueAtTime(lerp(1800, 420, dist), t0);
+      lp.frequency.exponentialRampToValueAtTime(lerp(160, 90, dist), t0 + dur);
+      oneShot(buf.pink, t0, dur).connect(lp).connect(g);
+      oneShot(buf.brown, t0, dur).connect(biquad('lowpass', 150, 0.6)).connect(gain(1.1)).connect(g);
+
+      if (dist < 0.35) crack(t0, level, pan);
+    }
+
+    function crack(t0, level, pan) {
+      const dur = rand(0.6, 1.1), rate = 1000, n = Math.ceil(dur * rate);
+      const env = new Float32Array(n), spikes = [];
+      const count = 3 + ((Math.random() * 4) | 0);
+      for (let k = 0; k < count; k++) spikes.push({ at: k ? rand(0.01, 0.45) : 0, amp: k ? rand(0.3, 0.8) : 1, dec: rand(0.03, 0.12) });
+      let max = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / rate;
+        let v = 0;
+        for (const s of spikes) {
+          const x = t - s.at;
+          if (x > 0) v += s.amp * Math.min(1, x / 0.003) * Math.exp(-x / s.dec);
+        }
+        env[i] = v;
+        if (v > max) max = v;
+      }
+      const k = (0.55 * level) / (max || 1);
+      for (let i = 0; i < n; i++) env[i] *= k;
+      env[0] = 0; env[n - 1] = 0;
+      const g = gain(0);
+      g.gain.setValueCurveAtTime(env, t0, dur);
+      const lp = biquad('lowpass', 7000, 0.7);
+      lp.frequency.setValueAtTime(7000, t0);
+      lp.frequency.exponentialRampToValueAtTime(1200, t0 + dur);
+      oneShot(buf.white, t0, dur).connect(biquad('highpass', 250, 0.7)).connect(lp).connect(g).connect(pan);
+    }
+
+    return { setRain, setTone, setVolume, fadeTo, gustStep, fillNear, thunder };
+  }
+
+  /* ================================================================
+     App
+     ================================================================ */
+  const $ = (s) => document.querySelector(s);
+  const body = document.body;
+  const el = {
+    play: $('#play'), playLabel: $('#play-label'), fs: $('#fs'), status: $('#status'),
+    volume: $('#volume'), volOut: $('#vol-out'), test: $('#test'), tap: $('#tap'), flash: $('#flash'),
+  };
+  const timers = { near: 0, gust: 0, storm: 0, tick: 0, pause: 0, sleep: 0, peek: 0, resize: 0 };
+  let ctx = null, engine = null;
+  let playing = false, fading = false, immersive = false;
+  let timerEnd = 0, lastTest = 0, lang = 'en';
+
+  const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+  function ensureEngine() {
+    if (engine) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { el.status.textContent = t('noAudio'); return false; }
+    try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
+    engine = createEngine(ctx);
+    engine.setRain(S.rain, true);
+    engine.setTone(S.tone, true);
+    engine.setVolume(S.volume, true);
+    ctx.onstatechange = () => { updateTap(); renderStatus(); };
+    return true;
+  }
+
+  function play() {
+    if (!ensureEngine()) return;
+    clearTimeout(timers.pause);
+    clearTimeout(timers.sleep);
+    ctx.resume().catch(() => {});
+    if (!playing || fading) {
+      engine.fadeTo(1, playing ? 1 : 2.5);
+      playing = true;
+      fading = false;
+      startLoops();
+      resetSleepTimer();
+    }
+    updateUI();
+    setTimeout(updateTap, 600);
+  }
+
+  function pause(fadeSeconds = 0.5) {
+    if (!playing) return;
+    playing = false;
+    fading = false;
+    stopLoops();
+    clearTimeout(timers.sleep);
+    clearTimeout(timers.pause);
+    engine.fadeTo(0, fadeSeconds);
+    timers.pause = setTimeout(() => { if (!playing) ctx.suspend().catch(() => {}); }, fadeSeconds * 1000 + 150);
+    timerEnd = 0;
+    updateUI();
+  }
+
+  function startLoops() {
+    stopLoops();
+    const fill = () => engine.fillNear(ctx.currentTime + 1.5);
+    fill();
+    timers.near = setInterval(fill, 300);
+    const gust = () => { timers.gust = setTimeout(gust, engine.gustStep() * 1000); };
+    gust();
+    scheduleStorm(true);
+    timers.tick = setInterval(tick, 5000);
+  }
+
+  function stopLoops() {
+    clearInterval(timers.near);
+    clearTimeout(timers.gust);
+    clearTimeout(timers.storm);
+    clearInterval(timers.tick);
+  }
+
+  // ---- Sleep timer ----
+  function resetSleepTimer() {
+    timerEnd = playing && S.timer ? Date.now() + S.timer * 60000 : 0;
+  }
+  function tick() {
+    if (playing && !fading && timerEnd && Date.now() >= timerEnd) {
+      fading = true;
+      clearTimeout(timers.storm);
+      engine.fadeTo(0, 60);
+      timers.sleep = setTimeout(() => pause(0), 61000);
+    }
+    renderStatus();
+  }
+
+  // ---- Thunderstorm ----
+  function scheduleStorm(first) {
+    clearTimeout(timers.storm);
+    if (!playing || fading || S.storm === 'off') return;
+    const sec = first ? rand(12, 40) : S.storm === 'storm' ? rand(25, 90) : rand(90, 240);
+    timers.storm = setTimeout(() => { strike(pickDistance()); scheduleStorm(false); }, sec * 1000);
+  }
+
+  function pickDistance() {
+    if (S.storm === 'storm') {
+      const r = Math.random();
+      return r < 0.12 ? rand(0.1, 0.3) : r < 0.5 ? rand(0.3, 0.65) : rand(0.65, 1);
+    }
+    return rand(0.6, 1);
+  }
+
+  function strike(dist) {
+    flash(dist);
+    if (engine && playing) {
+      const km = lerp(0.08, 3.2, dist);
+      engine.thunder(dist, ctx.currentTime + km * 2.94 * rand(0.9, 1.1)); // sound needs ~3 s per km
+    }
+  }
+
+  // Lightning on screen. At most two flashes per strike (well under three per second).
+  function flash(dist) {
+    if (S.flash === 'off' || !el.flash.animate) return;
+    const base = S.flash === 'bright' ? 0.9 : 0.22;
+    const peak = base * lerp(1, 0.3, dist) * rand(0.85, 1);
+    const x = rand(5, 95).toFixed(1), y = rand(-15, 20).toFixed(1);
+    el.flash.style.background =
+      `radial-gradient(ellipse 140% 110% at ${x}% ${y}%, #eef2ff 0%, #b9c6ee 30%, #6b7699 65%, #2a3047 100%)`;
+    let frames, duration;
+    if (dist > 0.7 && Math.random() < 0.5) {
+      // distant sheet lightning: a soft glow
+      duration = 900;
+      frames = [{ opacity: 0 }, { opacity: peak * 0.55, offset: 0.14 }, { opacity: peak * 0.2, offset: 0.45 }, { opacity: 0 }];
+    } else if (Math.random() < lerp(0.6, 0.25, dist)) {
+      // flash + one re-strike
+      duration = 1000;
+      frames = [{ opacity: 0 }, { opacity: peak, offset: 0.03 }, { opacity: peak * 0.18, offset: 0.2 },
+        { opacity: peak * 0.12, offset: 0.38 }, { opacity: peak * 0.85, offset: 0.42 }, { opacity: peak * 0.25, offset: 0.6 }, { opacity: 0 }];
+    } else {
+      duration = 650;
+      frames = [{ opacity: 0 }, { opacity: peak, offset: 0.05 }, { opacity: peak * 0.3, offset: 0.3 }, { opacity: 0 }];
+    }
+    el.flash.animate(frames, { duration });
+  }
+
+  // ---- Fullscreen detection (works for F11 and for the Fullscreen button) ----
+  const mqFullscreen = window.matchMedia ? matchMedia('(display-mode: fullscreen)') : null;
+  const finePointer = window.matchMedia ? matchMedia('(pointer: fine)').matches : true;
+
+  function isFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    if (mqFullscreen && mqFullscreen.matches) return true;
+    if (window.fullScreen === true) return true; // Firefox
+    return finePointer && Math.abs(innerWidth - screen.width) <= 1 && Math.abs(innerHeight - screen.height) <= 1;
+  }
+
+  function checkFullscreen() {
+    const fs = isFullscreen();
+    if (fs === immersive) return;
+    immersive = fs;
+    body.classList.toggle('immersive', fs);
+    body.classList.remove('peek');
+    if (fs) {
+      if (document.activeElement && document.activeElement !== body) document.activeElement.blur();
+      play();
+    }
+    updateTap();
+  }
+
+  function toggleFullscreen() {
+    const d = document, root = d.documentElement;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else if (root.requestFullscreen) {
+      root.requestFullscreen().catch(() => {});
+    } else if (root.webkitRequestFullscreen) {
+      root.webkitRequestFullscreen();
+    }
+  }
+
+  // Show the controls for a moment when the mouse moves in fullscreen.
+  function peek() {
+    if (!immersive) return;
+    body.classList.add('peek');
+    clearTimeout(timers.peek);
+    timers.peek = setTimeout(() => body.classList.remove('peek'), 3500);
+  }
+
+  function resumeIfBlocked() {
+    if (playing && ctx && ctx.state !== 'running') ctx.resume().then(updateTap).catch(() => {});
+  }
+
+  // ---- UI ----
+  function updateUI() {
+    body.classList.toggle('playing', playing);
+    el.playLabel.textContent = t(playing ? 'pause' : 'start');
+    el.play.setAttribute('aria-pressed', String(playing));
+    renderStatus();
+    updateTap();
+  }
+
+  function renderStatus() {
+    el.status.textContent = '';
+    if (!playing) {
+      if (engine) el.status.textContent = t('paused');
+      return;
+    }
+    let text = fading ? t('fading') : t('playing');
+    if (!fading && timerEnd) {
+      text += ' · ' + t('offIn').replace('{n}', Math.max(1, Math.ceil((timerEnd - Date.now()) / 60000)));
+    }
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    el.status.append(dot, text);
+  }
+
+  function updateTap() {
+    el.tap.hidden = !(immersive && playing && ctx && ctx.state !== 'running');
+  }
+
+  function applyLang(l) {
+    lang = I18N[l] ? l : 'en';
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach((n) => { n.innerHTML = t(n.dataset.i18nHtml); });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    updateUI();
+  }
+
+  function setVolume(v) {
+    S.volume = Math.max(0, Math.min(100, Math.round(v)));
+    el.volume.value = S.volume;
+    el.volOut.textContent = S.volume;
+    if (engine) engine.setVolume(S.volume);
+    save();
+  }
+
+  function bindRadios(name, onChange) {
+    const inputs = document.querySelectorAll(`input[name="${name}"]`);
+    const isNumber = typeof DEFAULTS[name] === 'number';
+    const sync = () => {
+      let found = false;
+      inputs.forEach((i) => { i.checked = String(S[name]) === i.value; found = found || i.checked; });
+      return found;
+    };
+    if (!sync()) { S[name] = DEFAULTS[name]; sync(); }
+    inputs.forEach((i) => i.addEventListener('change', () => {
+      if (!i.checked) return;
+      S[name] = isNumber ? Number(i.value) : i.value;
+      save();
+      if (onChange) onChange(S[name]);
+    }));
+  }
+
+  // ---- Wiring ----
+  bindRadios('rain', (v) => engine && engine.setRain(v));
+  bindRadios('tone', (v) => engine && engine.setTone(v));
+  bindRadios('storm', () => scheduleStorm(true));
+  bindRadios('flash');
+  bindRadios('timer', () => { resetSleepTimer(); renderStatus(); });
+
+  el.volume.addEventListener('input', () => setVolume(Number(el.volume.value)));
+  el.play.addEventListener('click', () => (playing ? pause() : play()));
+  el.fs.addEventListener('click', () => { toggleFullscreen(); play(); });
+  el.test.addEventListener('click', () => {
+    if (Date.now() - lastTest < 1500) return;
+    lastTest = Date.now();
+    strike(0.3);
+  });
+  el.tap.addEventListener('click', play);
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    S.lang = b.dataset.lang;
+    save();
+    applyLang(S.lang);
+  }));
+
+  addEventListener('keydown', (e) => {
+    if (e.key === 'F11') { if (!immersive) play(); return; } // let the browser go fullscreen
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    const inControl = tag === 'INPUT' || tag === 'BUTTON' || tag === 'SELECT' || tag === 'TEXTAREA';
+    if (e.key === ' ' && !inControl) {
+      e.preventDefault();
+      playing ? pause() : play();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+      play();
+    } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !inControl) {
+      e.preventDefault();
+      setVolume(S.volume + (e.key === 'ArrowUp' ? 5 : -5));
+    } else {
+      resumeIfBlocked();
+    }
+    peek();
+  });
+
+  addEventListener('pointerdown', () => { resumeIfBlocked(); peek(); }, true);
+
+  let lastX = null, lastY = null;
+  addEventListener('mousemove', (e) => {
+    const moved = lastX !== null && Math.abs(e.screenX - lastX) + Math.abs(e.screenY - lastY) > 6;
+    if (lastX === null || moved) { lastX = e.screenX; lastY = e.screenY; }
+    if (moved) peek();
+  });
+
+  addEventListener('resize', () => { clearTimeout(timers.resize); timers.resize = setTimeout(checkFullscreen, 120); });
+  document.addEventListener('fullscreenchange', checkFullscreen);
+  document.addEventListener('webkitfullscreenchange', checkFullscreen);
+  if (mqFullscreen) {
+    if (mqFullscreen.addEventListener) mqFullscreen.addEventListener('change', checkFullscreen);
+    else if (mqFullscreen.addListener) mqFullscreen.addListener(checkFullscreen);
+  }
+
+  // ---- Start ----
+  setVolume(S.volume);
+  applyLang(S.lang || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en'));
+  checkFullscreen();
+
+  // Small hook for tinkering in the browser console.
+  window.BlackScreenRain = { createEngine, RAIN };
+})();
+</script>
+</body>
+</html>
