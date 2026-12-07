@@ -645,7 +645,7 @@
     function thunder(dist, when) {
       const t0 = Math.max(when, now() + 0.05);
       const dur = lerp(6, 13, dist) * rand(0.85, 1.2);
-      const level = 1.0 * lerp(1, 0.5, dist) * rand(0.8, 1.05);
+      const level = 1.0 * lerp(1, 0.6, dist) * rand(0.8, 1.05);
       const env = thunderEnvelope(dur, dist);
       for (let i = 0; i < env.length; i++) env[i] *= level;
       const g = gain(0);
@@ -653,9 +653,9 @@
       const pan = panner(rand(-0.5, 0.5));
       g.connect(pan).connect(thunderBus);
 
-      const lp = biquad('lowpass', lerp(1800, 420, dist), 0.5);
-      lp.frequency.setValueAtTime(lerp(1800, 420, dist), t0);
-      lp.frequency.exponentialRampToValueAtTime(lerp(160, 90, dist), t0 + dur);
+      const lp = biquad('lowpass', lerp(2000, 800, dist), 0.5);
+      lp.frequency.setValueAtTime(lerp(2000, 800, dist), t0);
+      lp.frequency.exponentialRampToValueAtTime(lerp(200, 110, dist), t0 + dur);
       oneShot(buf.pink, t0, dur).connect(lp).connect(g);
       oneShot(buf.brown, t0, dur).connect(biquad('lowpass', 150, 0.6)).connect(gain(1.1)).connect(g);
 
@@ -786,7 +786,7 @@
   function scheduleStorm(first) {
     clearTimeout(timers.storm);
     if (!playing || fading || S.storm === 'off') return;
-    const sec = first ? rand(12, 40) : S.storm === 'storm' ? rand(25, 90) : rand(90, 240);
+    const sec = first ? rand(6, 15) : S.storm === 'storm' ? rand(15, 50) : rand(40, 110);
     timers.storm = setTimeout(() => { strike(pickDistance()); scheduleStorm(false); }, sec * 1000);
   }
 
@@ -809,16 +809,16 @@
   // Lightning on screen. At most two flashes per strike (well under three per second).
   function flash(dist) {
     if (S.flash === 'off' || !el.flash.animate) return;
-    const base = S.flash === 'bright' ? 0.9 : 0.22;
-    const peak = base * lerp(1, 0.3, dist) * rand(0.85, 1);
+    const base = S.flash === 'bright' ? 1 : 0.5;
+    const peak = base * lerp(1, 0.5, dist) * rand(0.85, 1);
     const x = rand(5, 95).toFixed(1), y = rand(-15, 20).toFixed(1);
     el.flash.style.background =
-      `radial-gradient(ellipse 140% 110% at ${x}% ${y}%, #eef2ff 0%, #b9c6ee 30%, #6b7699 65%, #2a3047 100%)`;
+      `radial-gradient(ellipse 140% 110% at ${x}% ${y}%, #f2f5ff 0%, #c8d3f5 35%, #8a96bf 70%, #4a5478 100%)`;
     let frames, duration;
     if (dist > 0.7 && Math.random() < 0.5) {
       // distant sheet lightning: a soft glow
       duration = 900;
-      frames = [{ opacity: 0 }, { opacity: peak * 0.55, offset: 0.14 }, { opacity: peak * 0.2, offset: 0.45 }, { opacity: 0 }];
+      frames = [{ opacity: 0 }, { opacity: peak * 0.8, offset: 0.14 }, { opacity: peak * 0.3, offset: 0.45 }, { opacity: 0 }];
     } else if (Math.random() < lerp(0.6, 0.25, dist)) {
       // flash + one re-strike
       duration = 1000;
@@ -1006,7 +1006,7 @@
   checkFullscreen();
 
   // Small hook for tinkering in the browser console.
-  window.BlackScreenRain = { createEngine, RAIN };
+  window.BlackScreenRain = { createEngine, RAIN, strike };
 })();
 </script>
 </body>
